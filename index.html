@@ -1,0 +1,197 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UpUp — Affiliate Outreach Tracker</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#eef0f4}
+body{font:14px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#15171c;padding:22px}
+.wrap{max-width:1000px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;background:#15171c;border-radius:12px;padding:14px 22px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .nbl{font-weight:800;font-size:18px;letter-spacing:.5px;color:#fff}
+.brand .x{color:#6a6f7e;font-weight:600;font-size:14px}
+.brand .cl{font-weight:800;font-size:18px;letter-spacing:.5px;color:#fff}
+.head-r{text-align:right;font-size:11px;color:#aab0bc;line-height:1.4}
+.sync{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;margin-top:5px}
+.sync .dot{width:8px;height:8px;border-radius:50%;background:#9aa0ac}
+.sync.live .dot{background:#12b76a} .sync.live{color:#9be7c4}
+.sync.off .dot{background:#e9a53a} .sync.off{color:#e9a53a}
+h1{font-size:22px;margin:18px 0 4px;letter-spacing:-.3px}
+.intro{font-size:13.5px;color:#5c6470;margin:0 0 6px;max-width:92%}
+.intro b{color:#15171c}
+.acc{color:#6d4bff}
+.prog{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid #e3e5ec;border-radius:10px;padding:8px 14px;font-size:12px;color:#5c6470}
+.stat b{font-size:16px;color:#15171c;font-variant-numeric:tabular-nums;margin-right:5px}
+.block{background:#fff;border:1px solid #e3e5ec;border-radius:14px;padding:18px 20px;margin-top:18px;box-shadow:0 1px 2px rgba(20,23,28,.04)}
+.bhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:3px}
+.bhead h2{font-size:16px;margin:0;font-weight:800}
+.pill{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:20px}
+.pill.now{background:#e7f7ee;color:#12805c}
+.pill.slow{background:#efeaff;color:#5a3fd6}
+.why{font-size:12.5px;color:#5c6470;margin:0 0 13px}
+.why b{color:#15171c}
+.sub{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#8a8f9a;margin:16px 0 7px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #eef0f4;vertical-align:middle}
+th{background:#f6f7fa;color:#5c6470;font-size:10px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #e3e5ec}
+td.dom{font-weight:700;color:#15171c;white-space:nowrap}
+td.tr{white-space:nowrap;color:#5c6470}
+td .br{color:#9aa0ac;font-size:11.5px}
+tr:last-child td{border-bottom:none}
+.net td:first-child{font-weight:800}
+.netrow td{background:#faf9ff}
+.tag{display:inline-block;font-size:9.5px;font-weight:800;color:#5a3fd6;background:#efeaff;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+th.cbx,td.cbx{width:34px;text-align:center;padding-left:12px}
+input[type=checkbox]{width:17px;height:17px;cursor:pointer;accent-color:#12b76a}
+th.stg,td.stg{width:150px}
+select.stage{width:100%;font:inherit;font-size:12px;padding:4px 7px;border:1px solid #d7dae2;border-radius:7px;background:#f6f7fa;color:#5c6470;cursor:pointer;font-weight:600}
+select.stage:focus{outline:2px solid #cdbcff}
+tr.done td.dom,tr.done td:first-child{opacity:.85}
+tr.done{background:#f4fbf7}
+tr.done.netrow td{background:#eefaf3}
+.foot{font-size:11px;color:#9aa0ac;margin-top:16px;text-align:center}
+@media(max-width:640px){td.flag,th.flag{display:none}}
+</style></head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand"><span class="nbl">NEXTBETLABS</span><span class="x">×</span><span class="cl">UPUP</span></div>
+  <div class="head-r">Affiliate Outreach — Tracker<br>Working list · updated July 2026
+    <div class="sync" id="sync"><span class="dot"></span><span id="syncTxt">connecting…</span></div>
+  </div>
+</header>
+
+<h1>Outreach tracker — <span class="acc">top priority targets</span></h1>
+<p class="intro">Two tracks, both live this week. <b>Tier 3</b> for fast, easy wins that get UpUp live quickly. <b>Tier 1</b> because the big authority deals take the longest to close. Tick a row when you've reached out and set the stage as the conversation moves — <b>changes save for everyone on this link.</b></p>
+<div class="prog">
+  <div class="stat"><b id="pMsg">0</b>reached out</div>
+  <div class="stat"><b id="pLive">0</b>live</div>
+  <div class="stat"><b id="pTot">0</b>targets on list</div>
+</div>
+
+<div class="block">
+  <div class="bhead"><h2>Tier 3 — quick wins</h2><span class="pill now">Message first · fast deals</span></div>
+  <p class="why">Independent state &amp; niche sweeps sites. Small teams, no network red tape — these can agree and go live in days.</p>
+  <table>
+    <tr><th class="cbx">✓</th><th>Affiliate</th><th>Owner</th><th>Est. traffic</th><th class="stg">Stage</th></tr>
+    <tr data-id="t3-ohiosweeps" data-init="Messaged"><td class="cbx"></td><td class="dom">ohiosweeps.com</td><td>Independent</td><td class="tr">5–15K</td><td class="stg"></td></tr>
+    <tr data-id="t3-ohiobet" data-init="Messaged"><td class="cbx"></td><td class="dom">ohio.bet</td><td>Independent</td><td class="tr">20–40K</td><td class="stg"></td></tr>
+    <tr data-id="t3-bettexas"><td class="cbx"></td><td class="dom">bettexas.com</td><td>Gambling.com Group</td><td class="tr">10–25K</td><td class="stg"></td></tr>
+    <tr data-id="t3-oddsguru"><td class="cbx"></td><td class="dom">odds.guru</td><td>Editorial review site</td><td class="tr">Growing</td><td class="stg"></td></tr>
+    <tr data-id="t3-txsweeps" data-init="Messaged"><td class="cbx"></td><td class="dom">texassweepscasinos.com</td><td>Independent</td><td class="tr">5–15K</td><td class="stg"></td></tr>
+    <tr data-id="t3-ncsweeps"><td class="cbx"></td><td class="dom">northcarolinasweeps.com</td><td>Independent</td><td class="tr">Low</td><td class="stg"></td></tr>
+    <tr data-id="t3-gasweeps" data-init="Messaged"><td class="cbx"></td><td class="dom">georgiasweepsreview.com</td><td>Trova Media</td><td class="tr">Low–mid</td><td class="stg"></td></tr>
+    <tr data-id="t3-ncsharp"><td class="cbx"></td><td class="dom">ncsharp.com</td><td>Catena Media</td><td class="tr">Mid</td><td class="stg"></td></tr>
+    <tr data-id="t3-alcasino"><td class="cbx"></td><td class="dom">alabamacasinoreview.com</td><td>Trova Media</td><td class="tr">—</td><td class="stg"></td></tr>
+    <tr data-id="t3-floridabet"><td class="cbx"></td><td class="dom">floridabet.com</td><td>Gambling.com Group</td><td class="tr">—</td><td class="stg"></td></tr>
+    <tr data-id="t3-alaskasweeps" data-init="Messaged"><td class="cbx"></td><td class="dom">alaskasweeps.com</td><td>Independent</td><td class="tr">&lt;5K</td><td class="stg"></td></tr>
+    <tr data-id="t3-oddsseeker"><td class="cbx"></td><td class="dom">oddsseeker.com</td><td>Oddsseeker Inc · email bounced</td><td class="tr">100–250K</td><td class="stg"></td></tr>
+    <tr data-id="t3-sweepscasinosus"><td class="cbx"></td><td class="dom">sweepscasinos.us</td><td>SweepsCasinos.US</td><td class="tr">20–100K</td><td class="stg"></td></tr>
+    <tr data-id="t3-casinorankr" data-init="Messaged"><td class="cbx"></td><td class="dom">casinorankr.com</td><td>CasinoRankr</td><td class="tr">~40K</td><td class="stg"></td></tr>
+    <tr data-id="t3-goodsweeps" data-init="Messaged"><td class="cbx"></td><td class="dom">goodsweeps.com</td><td>GoodSweeps</td><td class="tr">10–25K</td><td class="stg"></td></tr>
+    <tr data-id="t3-onlysweeps" data-init="Messaged"><td class="cbx"></td><td class="dom">onlysweeps.com</td><td>Independent</td><td class="tr">~20K</td><td class="stg"></td></tr>
+  </table>
+</div>
+
+<div class="block">
+  <div class="bhead"><h2>Tier 1 — start the long conversations</h2><span class="pill slow">Message now · slow to close</span></div>
+  <p class="why">The highest-authority sites in US sweeps. Deals run through commercial teams and take weeks — so we open them today. <b>Tip:</b> seven media groups control <b>100+ sites</b> in our CRM across every tier — so one relationship unlocks first-wave authority sites <i>and</i> a stack of state portals. Message these seven first.</p>
+
+  <div class="sub">Network deals — one contact unlocks the whole portfolio</div>
+  <table>
+    <tr><th class="cbx">✓</th><th>Media group</th><th>Sites in CRM</th><th class="flag">Flagship sites (+ portfolio)</th><th class="stg">Stage</th></tr>
+    <tr class="net netrow" data-id="net-catena" data-init="Messaged"><td class="cbx"></td><td>Catena Media <span class="tag">34 sites</span></td><td class="tr">3 T1 · 10 T2 · 17 T3</td><td class="flag">playusa.com · bonus.com · legalsportsreport.com <span class="br">+ ~30 more</span></td><td class="stg"></td></tr>
+    <tr class="net netrow" data-id="net-gdc"><td class="cbx"></td><td>Gambling.com Group <span class="tag">~20 sites</span></td><td class="tr">4 T1 · 4 T2 · 7 T3</td><td class="flag">vegasslotsonline.com · gambling.com · rotowire.com <span class="br">+ ~15 more</span></td><td class="stg"></td></tr>
+    <tr class="net netrow" data-id="net-bc" data-init="Messaged"><td class="cbx"></td><td>Better Collective <span class="tag">~13 sites</span></td><td class="tr">4 T1 · 5 T2 · 4 T3</td><td class="flag">actionnetwork.com · sportsbookreview.com · rotogrinders.com <span class="br">+ more</span></td><td class="stg"></td></tr>
+    <tr class="net netrow" data-id="net-gentoo" data-init="Messaged"><td class="cbx"></td><td>Gentoo Media <span class="tag">7 sites</span></td><td class="tr">2 T1 · 2 T2 · 3 T3</td><td class="flag">askgamblers.com · wsn.com <span class="br">+ 5 more</span></td><td class="stg"></td></tr>
+    <tr class="net netrow" data-id="net-clickout"><td class="cbx"></td><td>Clickout Media / Finixio <span class="tag">14 sites</span></td><td class="tr">3 T2 · 10 T3 · 1 T4</td><td class="flag">techopedia.com · 99bitcoins.com · cryptonews.com <span class="br">+ 11 more</span></td><td class="stg"></td></tr>
+    <tr class="net netrow" data-id="net-sportradar"><td class="cbx"></td><td>Sportradar <span class="tag">8 sites</span></td><td class="tr">1 T1 · 1 T2 · 6 T3</td><td class="flag">saturdaydownsouth.com · sportsbettingdime.com · actionrush.com <span class="br">+ 5 more</span></td><td class="stg"></td></tr>
+    <tr class="net netrow" data-id="net-euclid"><td class="cbx"></td><td>Euclid Media Group <span class="tag">4 sites</span></td><td class="tr">3 T2 · 1 T3</td><td class="flag">clevescene.com · orlandoweekly.com · riverfronttimes.com <span class="br">+ 1 more</span></td><td class="stg"></td></tr>
+  </table>
+
+  <div class="sub">Independent authority sites — message directly</div>
+  <table>
+    <tr><th class="cbx">✓</th><th>Affiliate</th><th>Owner</th><th>Est. traffic</th><th class="stg">Stage</th></tr>
+    <tr data-id="t1-casinoguru"><td class="cbx"></td><td class="dom">casino.guru</td><td>Casino Guru</td><td class="tr">15–25M</td><td class="stg"></td></tr>
+    <tr data-id="t1-casinoorg"><td class="cbx"></td><td class="dom">casino.org</td><td>Clever Desk</td><td class="tr">10–15M</td><td class="stg"></td></tr>
+    <tr data-id="t1-covers"><td class="cbx"></td><td class="dom">covers.com</td><td>Covers Media Group</td><td class="tr">8–10M</td><td class="stg"></td></tr>
+    <tr data-id="t1-vegasinsider"><td class="cbx"></td><td class="dom">vegasinsider.com</td><td>Minute Media</td><td class="tr">3–7M</td><td class="stg"></td></tr>
+    <tr data-id="t1-oddschecker"><td class="cbx"></td><td class="dom">oddschecker.com</td><td>Flutter / OGM</td><td class="tr">1–5M</td><td class="stg"></td></tr>
+    <tr data-id="t1-deadspin"><td class="cbx"></td><td class="dom">deadspin.com</td><td>Lineup Publishing</td><td class="tr">2–6M</td><td class="stg"></td></tr>
+    <tr data-id="t1-ballislife"><td class="cbx"></td><td class="dom">ballislife.com</td><td>Ballislife LLC</td><td class="tr">1–4M</td><td class="stg"></td></tr>
+    <tr data-id="t1-dimers"><td class="cbx"></td><td class="dom">dimers.com</td><td>Cipher Sports</td><td class="tr">1–4M</td><td class="stg"></td></tr>
+    <tr data-id="t1-pokernews"><td class="cbx"></td><td class="dom">pokernews.com</td><td>iBus Media</td><td class="tr">1–2M</td><td class="stg"></td></tr>
+    <tr data-id="t1-nextio"><td class="cbx"></td><td class="dom">next.io</td><td>NEXT.io</td><td class="tr">100–500K</td><td class="stg"></td></tr>
+  </table>
+</div>
+
+<p class="foot">NextBetLabs × UpUp · Affiliate outreach tracker · Internal — targets from Affiliate Partner CRM</p>
+
+</div>
+
+<script>
+(function(){
+  var SB="https://opfzluexizkfmuluxnds.supabase.co";
+  var ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wZnpsdWV4aXprZm11bHV4bmRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyNzA5MjMsImV4cCI6MjA5OTg0NjkyM30.w5UgekdBTKSkxDiooBF_KhmB5-VQxCcNN0Yc0O3Cq50";
+  var H={apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"};
+  var STAGES=["To message","Messaged","Replied","Negotiating","Deal agreed","Live","Pass"];
+  var COLORS={"To message":["#f6f7fa","#5c6470"],"Messaged":["#e7efff","#2d5bd0"],"Replied":["#e4f6ff","#0e7aa8"],"Negotiating":["#fff2df","#b5730a"],"Deal agreed":["#efeaff","#5a3fd6"],"Live":["#e7f7ee","#12805c"],"Pass":["#f1f2f4","#9aa0ac"]};
+  var LKEY="upup-tracker-local";
+  var state={}, online=false;
+  var rows=[].slice.call(document.querySelectorAll("tr[data-id]"));
+  var ctrls={};
+
+  function def(tr){ var i=tr.getAttribute("data-init")||"To message"; return {done:(i!=="To message"&&i!=="Pass"),stage:i}; }
+  function saveLocal(){ try{ localStorage.setItem(LKEY,JSON.stringify(state)); }catch(e){} }
+  function loadLocal(){ try{ return JSON.parse(localStorage.getItem(LKEY))||{}; }catch(e){ return {}; } }
+  function setSync(m){ var el=document.getElementById("sync"),t=document.getElementById("syncTxt");
+    el.className="sync "+(m==="live"?"live":m==="off"?"off":""); t.textContent=m==="live"?"Live · shared":m==="off"?"Offline · saved on this device only":"connecting…"; }
+
+  rows.forEach(function(tr){
+    var id=tr.getAttribute("data-id");
+    var cb=document.createElement("input"); cb.type="checkbox"; cb.className="chk";
+    tr.querySelector("td.cbx").appendChild(cb);
+    var sel=document.createElement("select"); sel.className="stage";
+    STAGES.forEach(function(s){ var o=document.createElement("option"); o.value=s; o.textContent=s; sel.appendChild(o); });
+    tr.querySelector("td.stg").appendChild(sel);
+    ctrls[id]={tr:tr,cb:cb,sel:sel};
+    cb.addEventListener("change",function(){ commit(id,{done:cb.checked,stage:state[id]?state[id].stage:sel.value}); });
+    sel.addEventListener("change",function(){ var d=state[id]?state[id].done:cb.checked; if(sel.value!=="To message"&&sel.value!=="Pass") d=true; commit(id,{done:d,stage:sel.value}); });
+  });
+
+  function paint(id){ var c=ctrls[id], st=state[id]||def(c.tr);
+    if(document.activeElement!==c.cb) c.cb.checked=!!st.done;
+    if(document.activeElement!==c.sel) c.sel.value=st.stage;
+    var col=COLORS[c.sel.value]||COLORS["To message"];
+    c.sel.style.background=col[0]; c.sel.style.color=col[1]; c.sel.style.borderColor=col[0];
+    c.tr.classList.toggle("done",!!st.done); }
+  function render(){ rows.forEach(function(tr){ paint(tr.getAttribute("data-id")); }); tally(); }
+  function tally(){ var msg=0,live=0; rows.forEach(function(tr){ var s=state[tr.getAttribute("data-id")]||def(tr); if(s.done)msg++; if(s.stage==="Live")live++; });
+    document.getElementById("pMsg").textContent=msg; document.getElementById("pLive").textContent=live; document.getElementById("pTot").textContent=rows.length; }
+  function ensureDefaults(){ rows.forEach(function(tr){ var id=tr.getAttribute("data-id"); if(!state[id]) state[id]=def(tr); }); }
+
+  function commit(id,st){ state[id]=st; render();
+    if(online){
+      fetch(SB+"/rest/v1/tracker",{method:"POST",headers:Object.assign({},H,{Prefer:"resolution=merge-duplicates"}),
+        body:JSON.stringify([{id:id,done:st.done,stage:st.stage,updated_at:new Date().toISOString()}])}).catch(function(){});
+    } else { saveLocal(); }
+  }
+
+  function pull(){
+    fetch(SB+"/rest/v1/tracker?select=id,done,stage",{headers:H,cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("bad"); return r.json();
+    }).then(function(arr){
+      online=true; setSync("live");
+      var srv={}; arr.forEach(function(row){ srv[row.id]={done:!!row.done,stage:row.stage}; });
+      state=Object.assign({},state,srv); ensureDefaults(); render();
+    }).catch(function(){
+      online=false; setSync("off"); state=Object.assign({},loadLocal()); ensureDefaults(); render();
+    });
+  }
+
+  ensureDefaults(); render(); pull();
+  setInterval(function(){ if(online) pull(); }, 6000);
+})();
+</script>
+</body></html>
