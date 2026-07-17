@@ -4,7 +4,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:#eef0f4}
 body{font:14px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#15171c;padding:22px}
-.wrap{max-width:1000px;margin:0 auto}
+.wrap{max-width:1080px;margin:0 auto}
 header{display:flex;align-items:center;justify-content:space-between;background:#15171c;border-radius:12px;padding:14px 22px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand .nbl{font-weight:800;font-size:18px;letter-spacing:.5px;color:#fff}
@@ -22,175 +22,288 @@ h1{font-size:22px;margin:18px 0 4px;letter-spacing:-.3px}
 .prog{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .stat{background:#fff;border:1px solid #e3e5ec;border-radius:10px;padding:8px 14px;font-size:12px;color:#5c6470}
 .stat b{font-size:16px;color:#15171c;font-variant-numeric:tabular-nums;margin-right:5px}
-.block{background:#fff;border:1px solid #e3e5ec;border-radius:14px;padding:18px 20px;margin-top:18px;box-shadow:0 1px 2px rgba(20,23,28,.04)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;background:#fff;border:1px solid #e3e5ec;border-radius:12px;padding:10px 12px;position:sticky;top:8px;z-index:5}
+.toolbar input,.toolbar select{font:inherit;font-size:12.5px;padding:7px 9px;border:1px solid #d7dae2;border-radius:8px;background:#f6f7fa;color:#15171c}
+.toolbar input.search{flex:1;min-width:180px}
+.toolbar label{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#8a8f9a;margin-left:4px}
+.toolbar .clr{border:1px solid #d7dae2;background:#fff;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:700;color:#5c6470;cursor:pointer}
+.block{background:#fff;border:1px solid #e3e5ec;border-radius:14px;padding:18px 20px;margin-top:16px;box-shadow:0 1px 2px rgba(20,23,28,.04)}
 .bhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:3px}
 .bhead h2{font-size:16px;margin:0;font-weight:800}
 .pill{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:20px}
 .pill.now{background:#e7f7ee;color:#12805c}
 .pill.slow{background:#efeaff;color:#5a3fd6}
-.why{font-size:12.5px;color:#5c6470;margin:0 0 13px}
+.pill.mid{background:#e7efff;color:#2d5bd0}
+.pill.net{background:#f3efff;color:#5a3fd6}
+.why{font-size:12.5px;color:#5c6470;margin:0 0 10px}
 .why b{color:#15171c}
-.sub{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#8a8f9a;margin:16px 0 7px}
 table{border-collapse:collapse;width:100%;font-size:12.5px}
-th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #eef0f4;vertical-align:middle}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid #eef0f4;vertical-align:middle}
 th{background:#f6f7fa;color:#5c6470;font-size:10px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #e3e5ec}
-td.dom{font-weight:700;color:#15171c;white-space:nowrap}
-td.tr{white-space:nowrap;color:#5c6470}
-td .br{color:#9aa0ac;font-size:11.5px}
-tr:last-child td{border-bottom:none}
-.net td:first-child{font-weight:800}
+td.nm{font-weight:700;color:#15171c;white-space:nowrap}
+td.ow,td.tr{color:#5c6470}
 .netrow td{background:#faf9ff}
-.tag{display:inline-block;font-size:9.5px;font-weight:800;color:#5a3fd6;background:#efeaff;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:middle}
-th.cbx,td.cbx{width:34px;text-align:center;padding-left:12px}
+tr:last-child td{border-bottom:none}
+th.cbx,td.cbx{width:30px;text-align:center;padding-left:10px}
 input[type=checkbox]{width:17px;height:17px;cursor:pointer;accent-color:#12b76a}
-th.stg,td.stg{width:150px}
+th.stg,td.stg{width:140px}
 select.stage{width:100%;font:inherit;font-size:12px;padding:4px 7px;border:1px solid #d7dae2;border-radius:7px;background:#f6f7fa;color:#5c6470;cursor:pointer;font-weight:600}
 select.stage:focus{outline:2px solid #cdbcff}
-tr.done td.dom,tr.done td:first-child{opacity:.85}
+th.note,td.note{min-width:150px}
+input.note{width:100%;font:inherit;font-size:12px;padding:5px 8px;border:1px solid transparent;border-radius:7px;background:#f6f7fa;color:#15171c}
+input.note::placeholder{color:#b5bac4}
+input.note:focus{outline:none;border-color:#cdbcff;background:#fff}
+input.edit{font:inherit;font-size:12.5px;font-weight:700;padding:4px 7px;border:1px solid #d7dae2;border-radius:6px;background:#fff;color:#15171c;width:100%;min-width:110px}
+input.edit.sub{font-weight:400;color:#5c6470}
+td.del{width:26px;text-align:center}
+.del{border:none;background:none;color:#cdd2dc;font-size:15px;font-weight:800;cursor:pointer;line-height:1}
+.del:hover{color:#ef4444}
+tr.done td.nm{opacity:.9}
 tr.done{background:#f4fbf7}
 tr.done.netrow td{background:#eefaf3}
+tr.hide{display:none}
+.addbtn{margin-top:9px;border:1px dashed #cdbcff;background:#faf9ff;color:#5a3fd6;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.addbtn:hover{background:#f3efff}
 .foot{font-size:11px;color:#9aa0ac;margin-top:16px;text-align:center}
-@media(max-width:640px){td.flag,th.flag{display:none}}
+.empty{display:none;font-size:12px;color:#9aa0ac;padding:8px 2px}
+@media(max-width:700px){td.ow,th.ow{display:none}}
 </style></head>
 <body>
 <div class="wrap">
 
 <header>
   <div class="brand"><span class="nbl">NEXTBETLABS</span><span class="x">×</span><span class="cl">UPUP</span></div>
-  <div class="head-r">Affiliate Outreach — Tracker<br>Working list · updated July 2026
+  <div class="head-r">Affiliate Outreach — Tracker<br>Live shared board
     <div class="sync" id="sync"><span class="dot"></span><span id="syncTxt">connecting…</span></div>
   </div>
 </header>
 
 <h1>Outreach tracker — <span class="acc">top priority targets</span></h1>
-<p class="intro">Two tracks, both live this week. <b>Tier 3</b> for fast, easy wins that get UpUp live quickly. <b>Tier 1</b> because the big authority deals take the longest to close. Tick a row when you've reached out and set the stage as the conversation moves — <b>changes save for everyone on this link.</b></p>
+<p class="intro">Tick a row when you've reached out, set the stage as the conversation moves, and jot notes inline. <b>Everything saves for everyone on this link, instantly.</b> Add your own targets with the <b>+ Add target</b> button in any section.</p>
 <div class="prog">
   <div class="stat"><b id="pMsg">0</b>reached out</div>
+  <div class="stat"><b id="pTalk">0</b>in talks</div>
   <div class="stat"><b id="pLive">0</b>live</div>
-  <div class="stat"><b id="pTot">0</b>targets on list</div>
+  <div class="stat"><b id="pTot">0</b>targets</div>
 </div>
 
-<div class="block">
-  <div class="bhead"><h2>Tier 3 — quick wins</h2><span class="pill now">Message first · fast deals</span></div>
-  <p class="why">Independent state &amp; niche sweeps sites. Small teams, no network red tape — these can agree and go live in days.</p>
-  <table>
-    <tr><th class="cbx">✓</th><th>Affiliate</th><th>Owner</th><th>Est. traffic</th><th class="stg">Stage</th></tr>
-    <tr data-id="t3-ohiosweeps" data-init="Messaged"><td class="cbx"></td><td class="dom">ohiosweeps.com</td><td>Independent</td><td class="tr">5–15K</td><td class="stg"></td></tr>
-    <tr data-id="t3-ohiobet" data-init="Messaged"><td class="cbx"></td><td class="dom">ohio.bet</td><td>Independent</td><td class="tr">20–40K</td><td class="stg"></td></tr>
-    <tr data-id="t3-bettexas"><td class="cbx"></td><td class="dom">bettexas.com</td><td>Gambling.com Group</td><td class="tr">10–25K</td><td class="stg"></td></tr>
-    <tr data-id="t3-oddsguru"><td class="cbx"></td><td class="dom">odds.guru</td><td>Editorial review site</td><td class="tr">Growing</td><td class="stg"></td></tr>
-    <tr data-id="t3-txsweeps" data-init="Messaged"><td class="cbx"></td><td class="dom">texassweepscasinos.com</td><td>Independent</td><td class="tr">5–15K</td><td class="stg"></td></tr>
-    <tr data-id="t3-ncsweeps"><td class="cbx"></td><td class="dom">northcarolinasweeps.com</td><td>Independent</td><td class="tr">Low</td><td class="stg"></td></tr>
-    <tr data-id="t3-gasweeps" data-init="Messaged"><td class="cbx"></td><td class="dom">georgiasweepsreview.com</td><td>Trova Media</td><td class="tr">Low–mid</td><td class="stg"></td></tr>
-    <tr data-id="t3-ncsharp"><td class="cbx"></td><td class="dom">ncsharp.com</td><td>Catena Media</td><td class="tr">Mid</td><td class="stg"></td></tr>
-    <tr data-id="t3-alcasino"><td class="cbx"></td><td class="dom">alabamacasinoreview.com</td><td>Trova Media</td><td class="tr">—</td><td class="stg"></td></tr>
-    <tr data-id="t3-floridabet"><td class="cbx"></td><td class="dom">floridabet.com</td><td>Gambling.com Group</td><td class="tr">—</td><td class="stg"></td></tr>
-    <tr data-id="t3-alaskasweeps" data-init="Messaged"><td class="cbx"></td><td class="dom">alaskasweeps.com</td><td>Independent</td><td class="tr">&lt;5K</td><td class="stg"></td></tr>
-    <tr data-id="t3-oddsseeker"><td class="cbx"></td><td class="dom">oddsseeker.com</td><td>Oddsseeker Inc · email bounced</td><td class="tr">100–250K</td><td class="stg"></td></tr>
-    <tr data-id="t3-sweepscasinosus"><td class="cbx"></td><td class="dom">sweepscasinos.us</td><td>SweepsCasinos.US</td><td class="tr">20–100K</td><td class="stg"></td></tr>
-    <tr data-id="t3-casinorankr" data-init="Messaged"><td class="cbx"></td><td class="dom">casinorankr.com</td><td>CasinoRankr</td><td class="tr">~40K</td><td class="stg"></td></tr>
-    <tr data-id="t3-goodsweeps" data-init="Messaged"><td class="cbx"></td><td class="dom">goodsweeps.com</td><td>GoodSweeps</td><td class="tr">10–25K</td><td class="stg"></td></tr>
-    <tr data-id="t3-onlysweeps" data-init="Messaged"><td class="cbx"></td><td class="dom">onlysweeps.com</td><td>Independent</td><td class="tr">~20K</td><td class="stg"></td></tr>
-  </table>
+<div class="toolbar">
+  <input class="search" id="q" type="search" placeholder="Search affiliate or owner…">
+  <label>Section</label>
+  <select id="fSection"><option value="">All</option><option value="net">Network deals</option><option value="t1">Tier 1</option><option value="t2">Tier 2</option><option value="t3">Tier 3</option></select>
+  <label>Stage</label>
+  <select id="fStage"><option value="">All</option></select>
+  <label>Sort</label>
+  <select id="fSort">
+    <option value="default">Default</option>
+    <option value="todo">To-do first</option>
+    <option value="progress">Furthest along</option>
+    <option value="name">Name A–Z</option>
+    <option value="owner">Owner A–Z</option>
+  </select>
+  <button class="clr" id="clr">Reset</button>
 </div>
 
-<div class="block">
-  <div class="bhead"><h2>Tier 1 — start the long conversations</h2><span class="pill slow">Message now · slow to close</span></div>
-  <p class="why">The highest-authority sites in US sweeps. Deals run through commercial teams and take weeks — so we open them today. <b>Tip:</b> seven media groups control <b>100+ sites</b> in our CRM across every tier — so one relationship unlocks first-wave authority sites <i>and</i> a stack of state portals. Message these seven first.</p>
+<div id="sections"></div>
 
-  <div class="sub">Network deals — one contact unlocks the whole portfolio</div>
-  <table>
-    <tr><th class="cbx">✓</th><th>Media group</th><th>Sites in CRM</th><th class="flag">Flagship sites (+ portfolio)</th><th class="stg">Stage</th></tr>
-    <tr class="net netrow" data-id="net-catena" data-init="Messaged"><td class="cbx"></td><td>Catena Media <span class="tag">34 sites</span></td><td class="tr">3 T1 · 10 T2 · 17 T3</td><td class="flag">playusa.com · bonus.com · legalsportsreport.com <span class="br">+ ~30 more</span></td><td class="stg"></td></tr>
-    <tr class="net netrow" data-id="net-gdc"><td class="cbx"></td><td>Gambling.com Group <span class="tag">~20 sites</span></td><td class="tr">4 T1 · 4 T2 · 7 T3</td><td class="flag">vegasslotsonline.com · gambling.com · rotowire.com <span class="br">+ ~15 more</span></td><td class="stg"></td></tr>
-    <tr class="net netrow" data-id="net-bc" data-init="Messaged"><td class="cbx"></td><td>Better Collective <span class="tag">~13 sites</span></td><td class="tr">4 T1 · 5 T2 · 4 T3</td><td class="flag">actionnetwork.com · sportsbookreview.com · rotogrinders.com <span class="br">+ more</span></td><td class="stg"></td></tr>
-    <tr class="net netrow" data-id="net-gentoo" data-init="Messaged"><td class="cbx"></td><td>Gentoo Media <span class="tag">7 sites</span></td><td class="tr">2 T1 · 2 T2 · 3 T3</td><td class="flag">askgamblers.com · wsn.com <span class="br">+ 5 more</span></td><td class="stg"></td></tr>
-    <tr class="net netrow" data-id="net-clickout"><td class="cbx"></td><td>Clickout Media / Finixio <span class="tag">14 sites</span></td><td class="tr">3 T2 · 10 T3 · 1 T4</td><td class="flag">techopedia.com · 99bitcoins.com · cryptonews.com <span class="br">+ 11 more</span></td><td class="stg"></td></tr>
-    <tr class="net netrow" data-id="net-sportradar"><td class="cbx"></td><td>Sportradar <span class="tag">8 sites</span></td><td class="tr">1 T1 · 1 T2 · 6 T3</td><td class="flag">saturdaydownsouth.com · sportsbettingdime.com · actionrush.com <span class="br">+ 5 more</span></td><td class="stg"></td></tr>
-    <tr class="net netrow" data-id="net-euclid"><td class="cbx"></td><td>Euclid Media Group <span class="tag">4 sites</span></td><td class="tr">3 T2 · 1 T3</td><td class="flag">clevescene.com · orlandoweekly.com · riverfronttimes.com <span class="br">+ 1 more</span></td><td class="stg"></td></tr>
-  </table>
-
-  <div class="sub">Independent authority sites — message directly</div>
-  <table>
-    <tr><th class="cbx">✓</th><th>Affiliate</th><th>Owner</th><th>Est. traffic</th><th class="stg">Stage</th></tr>
-    <tr data-id="t1-casinoguru"><td class="cbx"></td><td class="dom">casino.guru</td><td>Casino Guru</td><td class="tr">15–25M</td><td class="stg"></td></tr>
-    <tr data-id="t1-casinoorg"><td class="cbx"></td><td class="dom">casino.org</td><td>Clever Desk</td><td class="tr">10–15M</td><td class="stg"></td></tr>
-    <tr data-id="t1-covers"><td class="cbx"></td><td class="dom">covers.com</td><td>Covers Media Group</td><td class="tr">8–10M</td><td class="stg"></td></tr>
-    <tr data-id="t1-vegasinsider"><td class="cbx"></td><td class="dom">vegasinsider.com</td><td>Minute Media</td><td class="tr">3–7M</td><td class="stg"></td></tr>
-    <tr data-id="t1-oddschecker"><td class="cbx"></td><td class="dom">oddschecker.com</td><td>Flutter / OGM</td><td class="tr">1–5M</td><td class="stg"></td></tr>
-    <tr data-id="t1-deadspin"><td class="cbx"></td><td class="dom">deadspin.com</td><td>Lineup Publishing</td><td class="tr">2–6M</td><td class="stg"></td></tr>
-    <tr data-id="t1-ballislife"><td class="cbx"></td><td class="dom">ballislife.com</td><td>Ballislife LLC</td><td class="tr">1–4M</td><td class="stg"></td></tr>
-    <tr data-id="t1-dimers"><td class="cbx"></td><td class="dom">dimers.com</td><td>Cipher Sports</td><td class="tr">1–4M</td><td class="stg"></td></tr>
-    <tr data-id="t1-pokernews"><td class="cbx"></td><td class="dom">pokernews.com</td><td>iBus Media</td><td class="tr">1–2M</td><td class="stg"></td></tr>
-    <tr data-id="t1-nextio"><td class="cbx"></td><td class="dom">next.io</td><td>NEXT.io</td><td class="tr">100–500K</td><td class="stg"></td></tr>
-  </table>
-</div>
-
-<p class="foot">NextBetLabs × UpUp · Affiliate outreach tracker · Internal — targets from Affiliate Partner CRM</p>
+<p class="foot">NextBetLabs × UpUp · Affiliate outreach tracker · Live · targets from Affiliate Partner CRM</p>
 
 </div>
 
 <script>
 (function(){
-  var SB="https://opfzluexizkfmuluxnds.supabase.co";
-  var ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wZnpsdWV4aXprZm11bHV4bmRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyNzA5MjMsImV4cCI6MjA5OTg0NjkyM30.w5UgekdBTKSkxDiooBF_KhmB5-VQxCcNN0Yc0O3Cq50";
+  var SB="https://opfzluexizkfmuluxnds.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wZnpsdWV4aXprZm11bHV4bmRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyNzA5MjMsImV4cCI6MjA5OTg0NjkyM30.w5UgekdBTKSkxDiooBF_KhmB5-VQxCcNN0Yc0O3Cq50";
   var H={apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"};
   var STAGES=["To message","Messaged","Replied","Negotiating","Deal agreed","Live","Pass"];
+  var RANK={"To message":0,"Messaged":1,"Replied":2,"Negotiating":3,"Deal agreed":4,"Live":5,"Pass":-1};
   var COLORS={"To message":["#f6f7fa","#5c6470"],"Messaged":["#e7efff","#2d5bd0"],"Replied":["#e4f6ff","#0e7aa8"],"Negotiating":["#fff2df","#b5730a"],"Deal agreed":["#efeaff","#5a3fd6"],"Live":["#e7f7ee","#12805c"],"Pass":["#f1f2f4","#9aa0ac"]};
-  var LKEY="upup-tracker-local";
-  var state={}, online=false;
-  var rows=[].slice.call(document.querySelectorAll("tr[data-id]"));
-  var ctrls={};
+  var SECTIONS=[
+    {key:"net",title:"Network deals",pill:["net","One contact unlocks the portfolio"],why:"A few media groups control 100+ sites across every tier. One relationship unlocks dozens of placements.",cols:["Media group","Flagship sites","Sites in CRM"]},
+    {key:"t1",title:"Tier 1 — authority sites",pill:["slow","Message now · slow to close"],why:"Highest-authority US sweeps sites. Deals run through commercial teams and take weeks — so we open them today.",cols:["Affiliate","Owner","Est. traffic"]},
+    {key:"t2",title:"Tier 2 — reach & regional",pill:["mid","Strong reach"],why:"Big reach and regional/state coverage — a productive middle tier.",cols:["Affiliate","Owner","Est. traffic"]},
+    {key:"t3",title:"Tier 3 — quick wins",pill:["now","Message first · fast deals"],why:"Independent state &amp; niche sweeps sites. Small teams, no red tape — can agree in days.",cols:["Affiliate","Owner","Est. traffic"]}
+  ];
+  var LKEY="upup-tracker-local", model={}, ord=[], els={}, online=false;
 
-  function def(tr){ var i=tr.getAttribute("data-init")||"To message"; return {done:(i!=="To message"&&i!=="Pass"),stage:i}; }
-  function saveLocal(){ try{ localStorage.setItem(LKEY,JSON.stringify(state)); }catch(e){} }
-  function loadLocal(){ try{ return JSON.parse(localStorage.getItem(LKEY))||{}; }catch(e){ return {}; } }
+  // stage filter options
+  var fStage=document.getElementById("fStage");
+  STAGES.forEach(function(s){ var o=document.createElement("option"); o.value=s; o.textContent=s; fStage.appendChild(o); });
+
+  function esc(s){ return (s==null?"":String(s)); }
+  function debounce(fn,ms){ var t; return function(){ var a=arguments,c=this; clearTimeout(t); t=setTimeout(function(){ fn.apply(c,a); },ms); }; }
   function setSync(m){ var el=document.getElementById("sync"),t=document.getElementById("syncTxt");
-    el.className="sync "+(m==="live"?"live":m==="off"?"off":""); t.textContent=m==="live"?"Live · shared":m==="off"?"Offline · saved on this device only":"connecting…"; }
+    el.className="sync "+(m==="live"?"live":m==="off"?"off":""); t.textContent=m==="live"?"Live · shared":m==="off"?"Offline · this device":"connecting…"; }
 
-  rows.forEach(function(tr){
-    var id=tr.getAttribute("data-id");
-    var cb=document.createElement("input"); cb.type="checkbox"; cb.className="chk";
-    tr.querySelector("td.cbx").appendChild(cb);
-    var sel=document.createElement("select"); sel.className="stage";
-    STAGES.forEach(function(s){ var o=document.createElement("option"); o.value=s; o.textContent=s; sel.appendChild(o); });
-    tr.querySelector("td.stg").appendChild(sel);
-    ctrls[id]={tr:tr,cb:cb,sel:sel};
-    cb.addEventListener("change",function(){ commit(id,{done:cb.checked,stage:state[id]?state[id].stage:sel.value}); });
-    sel.addEventListener("change",function(){ var d=state[id]?state[id].done:cb.checked; if(sel.value!=="To message"&&sel.value!=="Pass") d=true; commit(id,{done:d,stage:sel.value}); });
+  // build section skeletons
+  var container=document.getElementById("sections");
+  var tbodies={};
+  SECTIONS.forEach(function(s){
+    var block=document.createElement("div"); block.className="block"; block.setAttribute("data-sec",s.key);
+    var pill=s.pill;
+    block.innerHTML='<div class="bhead"><h2>'+s.title+'</h2><span class="pill '+pill[0]+'">'+pill[1]+'</span></div>'+
+      '<p class="why">'+s.why+'</p>'+
+      '<table><thead><tr><th class="cbx">✓</th><th class="nm">'+s.cols[0]+'</th><th class="ow">'+s.cols[1]+'</th><th class="tr">'+s.cols[2]+'</th><th class="stg">Stage</th><th class="note">Notes</th><th></th></tr></thead><tbody></tbody></table>'+
+      '<div class="empty">No matches in this section.</div>'+
+      '<button class="addbtn" data-add="'+s.key+'">+ Add target</button>';
+    container.appendChild(block);
+    tbodies[s.key]=block.querySelector("tbody");
+    els[s.key]={block:block,empty:block.querySelector(".empty")};
+    block.querySelector("[data-add]").addEventListener("click",function(){ addRow(s.key); });
   });
 
-  function paint(id){ var c=ctrls[id], st=state[id]||def(c.tr);
-    if(document.activeElement!==c.cb) c.cb.checked=!!st.done;
-    if(document.activeElement!==c.sel) c.sel.value=st.stage;
-    var col=COLORS[c.sel.value]||COLORS["To message"];
-    c.sel.style.background=col[0]; c.sel.style.color=col[1]; c.sel.style.borderColor=col[0];
-    c.tr.classList.toggle("done",!!st.done); }
-  function render(){ rows.forEach(function(tr){ paint(tr.getAttribute("data-id")); }); tally(); }
-  function tally(){ var msg=0,live=0; rows.forEach(function(tr){ var s=state[tr.getAttribute("data-id")]||def(tr); if(s.done)msg++; if(s.stage==="Live")live++; });
-    document.getElementById("pMsg").textContent=msg; document.getElementById("pLive").textContent=live; document.getElementById("pTot").textContent=rows.length; }
-  function ensureDefaults(){ rows.forEach(function(tr){ var id=tr.getAttribute("data-id"); if(!state[id]) state[id]=def(tr); }); }
+  function buildRow(r){
+    var tr=document.createElement("tr"); tr.setAttribute("data-id",r.id);
+    if(r.section==="net") tr.className="netrow";
+    var custom=!!r.is_custom;
+    // checkbox
+    var tdc=document.createElement("td"); tdc.className="cbx";
+    var cb=document.createElement("input"); cb.type="checkbox"; tdc.appendChild(cb); tr.appendChild(tdc);
+    // name / owner / traffic
+    function cell(cls,val,ph,sub){ var td=document.createElement("td"); td.className=cls;
+      if(custom){ var inp=document.createElement("input"); inp.className="edit"+(sub?" sub":""); inp.value=val||""; inp.placeholder=ph; td.appendChild(inp); return {td:td,inp:inp}; }
+      td.textContent=val||""; return {td:td,inp:null}; }
+    var nm=cell("nm",r.name,"domain.com",false), ow=cell("ow",r.owner,"owner",true), tf=cell("tr",r.traffic,"traffic",true);
+    tr.appendChild(nm.td); tr.appendChild(ow.td); tr.appendChild(tf.td);
+    // stage
+    var tds=document.createElement("td"); tds.className="stg";
+    var sel=document.createElement("select"); sel.className="stage";
+    STAGES.forEach(function(s){ var o=document.createElement("option"); o.value=s; o.textContent=s; sel.appendChild(o); });
+    tds.appendChild(sel); tr.appendChild(tds);
+    // notes
+    var tdn=document.createElement("td"); tdn.className="note";
+    var note=document.createElement("input"); note.className="note"; note.placeholder="Add a note…"; tdn.appendChild(note); tr.appendChild(tdn);
+    // delete (custom only)
+    var tdd=document.createElement("td"); tdd.className="del";
+    if(custom){ var db=document.createElement("button"); db.className="del"; db.textContent="✕"; db.title="Remove"; db.addEventListener("click",function(){ removeRow(r.id); }); tdd.appendChild(db); }
+    tr.appendChild(tdd);
 
-  function commit(id,st){ state[id]=st; render();
-    if(online){
-      fetch(SB+"/rest/v1/tracker",{method:"POST",headers:Object.assign({},H,{Prefer:"resolution=merge-duplicates"}),
-        body:JSON.stringify([{id:id,done:st.done,stage:st.stage,updated_at:new Date().toISOString()}])}).catch(function(){});
-    } else { saveLocal(); }
+    var refs={tr:tr,cb:cb,sel:sel,note:note,nm:nm.inp,ow:ow.inp,tf:tf.inp};
+    // events
+    cb.addEventListener("change",function(){ r.done=cb.checked; paint(r); save(r); counters(); });
+    sel.addEventListener("change",function(){ r.stage=sel.value; if(sel.value!=="To message"&&sel.value!=="Pass"){ r.done=true; cb.checked=true; } paint(r); save(r); counters(); });
+    note.addEventListener("input",debounce(function(){ r.notes=note.value; save(r); },700));
+    if(nm.inp) nm.inp.addEventListener("input",debounce(function(){ r.name=nm.inp.value; save(r); },700));
+    if(ow.inp) ow.inp.addEventListener("input",debounce(function(){ r.owner=ow.inp.value; save(r); },700));
+    if(tf.inp) tf.inp.addEventListener("input",debounce(function(){ r.traffic=tf.inp.value; save(r); },700));
+    return refs;
   }
 
-  function pull(){
-    fetch(SB+"/rest/v1/tracker?select=id,done,stage",{headers:H,cache:"no-store"}).then(function(r){
-      if(!r.ok) throw new Error("bad"); return r.json();
-    }).then(function(arr){
-      online=true; setSync("live");
-      var srv={}; arr.forEach(function(row){ srv[row.id]={done:!!row.done,stage:row.stage}; });
-      state=Object.assign({},state,srv); ensureDefaults(); render();
-    }).catch(function(){
-      online=false; setSync("off"); state=Object.assign({},loadLocal()); ensureDefaults(); render();
+  function paint(r){
+    var e=model[r.id]; if(!e||!e._el) return; var x=e._el;
+    if(document.activeElement!==x.cb) x.cb.checked=!!r.done;
+    if(document.activeElement!==x.sel) x.sel.value=r.stage;
+    if(document.activeElement!==x.note && x.note.value!==(r.notes||"")) x.note.value=r.notes||"";
+    if(x.nm && document.activeElement!==x.nm && x.nm.value!==(r.name||"")) x.nm.value=r.name||"";
+    if(x.ow && document.activeElement!==x.ow) x.ow.value=r.owner||"";
+    if(x.tf && document.activeElement!==x.tf) x.tf.value=r.traffic||"";
+    var c=COLORS[r.stage]||COLORS["To message"]; x.sel.style.background=c[0]; x.sel.style.color=c[1]; x.sel.style.borderColor=c[0];
+    x.tr.classList.toggle("done",!!r.done);
+  }
+
+  function ensureEl(r){ if(!r._el){ r._el=buildRow(r); tbodies[r.section].appendChild(r._el.tr); } paint(r); }
+
+  function render(){ ord.forEach(function(id){ ensureEl(model[id]); }); applyView(); counters(); }
+
+  var q=document.getElementById("q"), fSec=document.getElementById("fSection"), fSrt=document.getElementById("fSort");
+  function applyView(){
+    var term=(q.value||"").toLowerCase().trim(), secF=fSec.value, stF=fStage.value, srt=fSrt.value;
+    SECTIONS.forEach(function(s){
+      var rows=ord.map(function(id){return model[id];}).filter(function(r){return r.section===s.key;});
+      // filter
+      var vis=rows.filter(function(r){
+        if(secF && secF!==s.key) return false;
+        if(stF && r.stage!==stF) return false;
+        if(term){ var hay=((r.name||"")+" "+(r.owner||"")).toLowerCase(); if(hay.indexOf(term)<0) return false; }
+        return true;
+      });
+      // sort
+      vis.sort(function(a,b){
+        if(srt==="name") return (a.name||"").localeCompare(b.name||"");
+        if(srt==="owner") return (a.owner||"").localeCompare(b.owner||"")|| (a.name||"").localeCompare(b.name||"");
+        if(srt==="progress") return ((RANK[b.stage]||0)-(RANK[a.stage]||0)) || (a.sort-b.sort);
+        if(srt==="todo") return ((a.done?1:0)-(b.done?1:0)) || (a.sort-b.sort);
+        return a.sort-b.sort;
+      });
+      // apply
+      var tb=tbodies[s.key];
+      rows.forEach(function(r){ if(r._el) r._el.tr.classList.add("hide"); });
+      vis.forEach(function(r){ ensureEl(r); r._el.tr.classList.remove("hide"); tb.appendChild(r._el.tr); });
+      var hideBlock = secF && secF!==s.key;
+      els[s.key].block.style.display = hideBlock ? "none" : "";
+      els[s.key].empty.style.display = (!hideBlock && vis.length===0) ? "block" : "none";
     });
   }
 
-  ensureDefaults(); render(); pull();
+  function counters(){
+    var arr=ord.map(function(id){return model[id];});
+    var msg=arr.filter(function(r){return r.done;}).length;
+    var talk=arr.filter(function(r){return ["Replied","Negotiating","Deal agreed"].indexOf(r.stage)>=0;}).length;
+    var live=arr.filter(function(r){return r.stage==="Live";}).length;
+    document.getElementById("pMsg").textContent=msg;
+    document.getElementById("pTalk").textContent=talk;
+    document.getElementById("pLive").textContent=live;
+    document.getElementById("pTot").textContent=arr.length;
+  }
+
+  function save(r){
+    if(online){
+      fetch(SB+"/rest/v1/tracker",{method:"POST",headers:Object.assign({},H,{Prefer:"resolution=merge-duplicates"}),
+        body:JSON.stringify([{id:r.id,section:r.section,name:r.name,owner:r.owner,traffic:r.traffic,done:!!r.done,stage:r.stage,notes:r.notes||"",sort:r.sort,is_custom:!!r.is_custom,updated_at:new Date().toISOString()}])}).catch(function(){});
+    } else { try{ localStorage.setItem(LKEY,JSON.stringify(model)); }catch(e){} }
+  }
+
+  function addRow(section){
+    var id="c-"+Date.now()+"-"+Math.floor(Math.random()*10000);
+    var maxSort=Math.max.apply(null,[0].concat(ord.map(function(i){return model[i].section===section?model[i].sort:0;})));
+    var r={id:id,section:section,name:"",owner:"",traffic:"",done:false,stage:"To message",notes:"",sort:maxSort+1,is_custom:true};
+    model[id]=r; ord.push(id); ensureEl(r); applyView(); counters(); save(r);
+    if(r._el&&r._el.nm) r._el.nm.focus();
+  }
+  function removeRow(id){
+    var r=model[id]; if(!r) return;
+    if(r._el&&r._el.tr.parentNode) r._el.tr.parentNode.removeChild(r._el.tr);
+    delete model[id]; ord=ord.filter(function(x){return x!==id;});
+    if(online) fetch(SB+"/rest/v1/tracker?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:H}).catch(function(){});
+    applyView(); counters();
+  }
+
+  function pull(){
+    fetch(SB+"/rest/v1/tracker?select=*&order=sort",{headers:H,cache:"no-store"}).then(function(res){
+      if(!res.ok) throw new Error("bad"); return res.json();
+    }).then(function(arr){
+      online=true; setSync("live");
+      var seen={};
+      arr.forEach(function(row){
+        seen[row.id]=1;
+        if(model[row.id]){ var r=model[row.id];
+          // don't clobber a field being edited
+          var x=r._el;
+          if(!x||document.activeElement!==x.cb) r.done=!!row.done;
+          if(!x||document.activeElement!==x.sel) r.stage=row.stage;
+          if(!x||document.activeElement!==x.note) r.notes=row.notes||"";
+          if(!x||!x.nm||document.activeElement!==x.nm) r.name=row.name;
+          if(!x||!x.ow||document.activeElement!==x.ow) r.owner=row.owner;
+          if(!x||!x.tf||document.activeElement!==x.tf) r.traffic=row.traffic;
+          r.sort=row.sort; r.is_custom=!!row.is_custom;
+          paint(r);
+        } else {
+          model[row.id]={id:row.id,section:row.section,name:row.name,owner:row.owner,traffic:row.traffic,done:!!row.done,stage:row.stage,notes:row.notes||"",sort:row.sort,is_custom:!!row.is_custom};
+          ord.push(row.id); ensureEl(model[row.id]);
+        }
+      });
+      // remove rows deleted elsewhere (skip ones being edited)
+      ord.slice().forEach(function(id){ if(!seen[id]){ var r=model[id]; if(r._el&&document.activeElement&&r._el.tr.contains(document.activeElement)) return; if(r._el&&r._el.tr.parentNode)r._el.tr.parentNode.removeChild(r._el.tr); delete model[id]; ord=ord.filter(function(x){return x!==id;}); } });
+      applyView(); counters();
+    }).catch(function(){
+      online=false; setSync("off");
+      try{ var m=JSON.parse(localStorage.getItem(LKEY)); if(m){ model=m; ord=Object.keys(m); render(); } }catch(e){}
+    });
+  }
+
+  [q,fSec,fStage,fSrt].forEach(function(el){ el.addEventListener("input",applyView); el.addEventListener("change",applyView); });
+  document.getElementById("clr").addEventListener("click",function(){ q.value="";fSec.value="";fStage.value="";fSrt.value="default"; applyView(); });
+
+  pull();
   setInterval(function(){ if(online) pull(); }, 6000);
 })();
 </script>
