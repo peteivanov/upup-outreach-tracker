@@ -181,10 +181,11 @@ tr.hide{display:none}
     // events
     cb.addEventListener("change",function(){ r.done=cb.checked; paint(r); save(r); counters(); });
     sel.addEventListener("change",function(){ r.stage=sel.value; if(sel.value!=="To message"&&sel.value!=="Pass"){ r.done=true; cb.checked=true; } paint(r); save(r); counters(); });
-    note.addEventListener("input",debounce(function(){ r.notes=note.value; save(r); },700));
-    if(nm.inp) nm.inp.addEventListener("input",debounce(function(){ r.name=nm.inp.value; save(r); },700));
-    if(ow.inp) ow.inp.addEventListener("input",debounce(function(){ r.owner=ow.inp.value; save(r); },700));
-    if(tf.inp) tf.inp.addEventListener("input",debounce(function(){ r.traffic=tf.inp.value; save(r); },700));
+    note.addEventListener("input",debounce(function(){ r.notes=note.value; save(r); },500));
+    note.addEventListener("blur",function(){ r.notes=note.value; save(r); });
+    if(nm.inp){ nm.inp.addEventListener("input",debounce(function(){ r.name=nm.inp.value; save(r); },500)); nm.inp.addEventListener("blur",function(){ r.name=nm.inp.value; save(r); }); }
+    if(ow.inp){ ow.inp.addEventListener("input",debounce(function(){ r.owner=ow.inp.value; save(r); },500)); ow.inp.addEventListener("blur",function(){ r.owner=ow.inp.value; save(r); }); }
+    if(tf.inp){ tf.inp.addEventListener("input",debounce(function(){ r.traffic=tf.inp.value; save(r); },500)); tf.inp.addEventListener("blur",function(){ r.traffic=tf.inp.value; save(r); }); }
     return refs;
   }
 
@@ -267,36 +268,39 @@ tr.hide{display:none}
     applyView(); counters();
   }
 
+  // true while someone is typing in / focused on any field — poll must not touch the DOM then
+  function busy(){ var a=document.activeElement; return !!(a && (a.tagName==="INPUT"||a.tagName==="SELECT"||a.tagName==="TEXTAREA")); }
+
   function pull(){
+    if(busy()) return;                 // never interrupt an in-progress edit
     fetch(SB+"/rest/v1/tracker?select=*&order=sort",{headers:H,cache:"no-store"}).then(function(res){
       if(!res.ok) throw new Error("bad"); return res.json();
     }).then(function(arr){
       online=true; setSync("live");
-      var seen={};
+      if(busy()) return;               // a field got focused while the request was in flight — bail, try next tick
+      var seen={}, changed=false;
       arr.forEach(function(row){
         seen[row.id]=1;
-        if(model[row.id]){ var r=model[row.id];
-          // don't clobber a field being edited
-          var x=r._el;
-          if(!x||document.activeElement!==x.cb) r.done=!!row.done;
-          if(!x||document.activeElement!==x.sel) r.stage=row.stage;
-          if(!x||document.activeElement!==x.note) r.notes=row.notes||"";
-          if(!x||!x.nm||document.activeElement!==x.nm) r.name=row.name;
-          if(!x||!x.ow||document.activeElement!==x.ow) r.owner=row.owner;
-          if(!x||!x.tf||document.activeElement!==x.tf) r.traffic=row.traffic;
+        var r=model[row.id];
+        if(r){
+          var rc=false;
+          if(r.done!==!!row.done){ r.done=!!row.done; rc=true; }
+          if(r.stage!==row.stage){ r.stage=row.stage; rc=true; }
+          if((r.notes||"")!==(row.notes||"")){ r.notes=row.notes||""; rc=true; }
+          if(r.name!==row.name){ r.name=row.name; rc=true; }
+          if(r.owner!==row.owner){ r.owner=row.owner; rc=true; }
+          if(r.traffic!==row.traffic){ r.traffic=row.traffic; rc=true; }
           r.sort=row.sort; r.is_custom=!!row.is_custom;
-          paint(r);
+          if(rc){ paint(r); changed=true; }
         } else {
           model[row.id]={id:row.id,section:row.section,name:row.name,owner:row.owner,traffic:row.traffic,done:!!row.done,stage:row.stage,notes:row.notes||"",sort:row.sort,is_custom:!!row.is_custom};
-          ord.push(row.id); ensureEl(model[row.id]);
+          ord.push(row.id); ensureEl(model[row.id]); changed=true;
         }
       });
-      // remove rows deleted elsewhere (skip ones being edited)
-      ord.slice().forEach(function(id){ if(!seen[id]){ var r=model[id]; if(r._el&&document.activeElement&&r._el.tr.contains(document.activeElement)) return; if(r._el&&r._el.tr.parentNode)r._el.tr.parentNode.removeChild(r._el.tr); delete model[id]; ord=ord.filter(function(x){return x!==id;}); } });
-      applyView(); counters();
+      ord.slice().forEach(function(id){ if(!seen[id]){ var r=model[id]; if(r._el&&r._el.tr.parentNode)r._el.tr.parentNode.removeChild(r._el.tr); delete model[id]; ord=ord.filter(function(x){return x!==id;}); changed=true; } });
+      if(changed){ applyView(); counters(); }   // only re-lay-out when something actually changed
     }).catch(function(){
       online=false; setSync("off");
-      try{ var m=JSON.parse(localStorage.getItem(LKEY)); if(m){ model=m; ord=Object.keys(m); render(); } }catch(e){}
     });
   }
 
