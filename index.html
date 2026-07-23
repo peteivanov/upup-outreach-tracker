@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#072f2f">
   <meta name="description" content="UpUp affiliate outreach tracker for US sweepstakes casino publishers.">
-  <title>UpUp Affiliate Radar</title>
+  <title>UpUp Affiliate Outreach Tracker</title>
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
     :root{
       --ink:#082727;--deep:#072f2f;--teal:#075252;--teal-2:#0b6967;--mint:#d9efeb;
       --cream:#f8f5ed;--paper:#fffdf8;--line:#d8e1dc;--muted:#657572;
@@ -16,7 +15,7 @@
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.45 Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.45 Arial,Helvetica,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     button,input,select{font:inherit}
     button,a,select,input{outline-offset:3px}
     a{color:inherit}
@@ -41,8 +40,7 @@
     .mast-stripe{height:5px;background:linear-gradient(90deg,var(--gold) 0 30%,#d97863 30% 52%,var(--mulberry) 52% 74%,#32938d 74%)}
     .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(420px,.75fr);gap:28px;align-items:end;padding:34px 2px 20px}
     .eyebrow{margin:0 0 7px;color:var(--mulberry);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.13em}
-    h1{font-size:clamp(28px,4vw,48px);line-height:1.03;letter-spacing:-.045em;margin:0;max-width:740px}
-    h1 em{font-style:normal;color:var(--teal-2)}
+    h1{font-size:clamp(28px,3vw,38px);line-height:1.08;letter-spacing:-.025em;margin:0;max-width:740px}
     .lede{max-width:710px;color:var(--muted);margin:12px 0 0;font-size:13px}
     .freshness{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}
     .fresh-tag{padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55);font-size:10px;font-weight:700;color:var(--muted)}
@@ -70,7 +68,7 @@
     .section[data-section="t2"] .section-pill{background:#dce9f4;color:var(--blue)}
     .section[data-section="net"] .section-pill{background:#e6e1f2;color:#5f4381}
     .table-wrap{overflow-x:auto}
-    table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:1050px}
+    table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:1320px}
     th{background:#f2f5f1;color:var(--muted);padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
     td{padding:9px 10px;border-bottom:1px solid #e8ede9;vertical-align:middle}
     tr:last-child td{border-bottom:0}
@@ -78,7 +76,7 @@
     tbody tr:hover{background:#fbfaf4}
     tbody tr.done{background:#f1f8f4}
     tbody tr.hide{display:none}
-    .col-check{width:42px;text-align:center}.col-target{width:24%}.col-radar{width:17%}.col-owner{width:16%}.col-traffic{width:9%}.col-stage{width:13%}.col-note{width:21%}.col-del{width:32px}
+    .col-check{width:42px;text-align:center}.col-target{width:18%}.col-radar{width:19%}.col-contact{width:15%}.col-owner{width:12%}.col-traffic{width:7%}.col-stage{width:10%}.col-note{width:19%}.col-del{width:32px}
     .check{appearance:none;width:18px;height:18px;border:1.5px solid #9fb1ac;border-radius:6px;background:white;cursor:pointer;display:inline-grid;place-content:center}
     .check:checked{background:var(--green);border-color:var(--green)}
     .check:checked:after{content:"✓";color:white;font-size:12px;font-weight:800}
@@ -87,20 +85,28 @@
     .target-link .out{color:#8ca19c;font-size:10px}
     .target-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;color:var(--muted);font-size:9px}
     .source-chip{padding:2px 5px;border-radius:4px;background:#eef3f0;color:#516761;font-weight:700}
-    .contact-link{color:var(--teal-2);font-weight:700;text-decoration:none}
+    .contact-list{display:grid;gap:4px;align-content:center}
+    .contact-link{color:var(--teal-2);font-weight:700;text-decoration:none;font-size:9.5px;overflow-wrap:anywhere}
     .contact-link:hover{text-decoration:underline}
-    .potential{display:flex;align-items:center;gap:8px}
+    .contact-kind{display:block;color:var(--muted);font-size:8px;text-transform:uppercase;letter-spacing:.06em}
+    .contact-empty{color:#98a6a2;font-size:9px}
+    .standing{display:grid;gap:5px}
+    .standing-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
     .pot-badge{min-width:58px;text-align:center;padding:4px 6px;border-radius:6px;background:#edf1ef;color:#60716d;font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
     .pot-badge.very-high{background:#f1dce5;color:var(--mulberry)}
     .pot-badge.high{background:#f8e8ca;color:#835817}
     .pot-badge.medium{background:#dcebea;color:#17615e}
     .pot-badge.low{background:#edf0ee;color:#67746f}
-    .radar{min-width:92px}
-    .radar-label{display:flex;justify-content:space-between;color:var(--muted);font-size:8.5px;font-weight:700;margin-bottom:4px}
+    .coverage-count{font:700 10px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink)}
+    .standing-facts{display:flex;gap:7px;flex-wrap:wrap;color:var(--muted);font:600 8.5px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .standing-facts span+span:before{content:"·";margin-right:7px;color:#a3afab}
+    .radar{max-width:150px}
     .radar-bars{display:grid;grid-template-columns:repeat(15,1fr);gap:2px}
-    .radar-bars i{height:10px;border-radius:2px;background:#dfe7e3}
+    .radar-bars i{height:6px;border-radius:2px;background:#dfe7e3}
     .radar-bars i.on{background:var(--gold)}
     .radar-bars i.hot{background:var(--mulberry)}
+    .ranking-link{width:max-content;color:var(--teal-2);font-size:8.5px;font-weight:700;text-decoration:none}
+    .ranking-link:hover{text-decoration:underline}
     .no-radar{color:#9aa8a4;font-size:9px}
     .owner-main{font-size:10px;font-weight:700;overflow-wrap:anywhere}.owner-sub{margin-top:3px;color:var(--muted);font-size:8.5px}
     .traffic-main{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}.traffic-sub{color:var(--muted);font-size:8.5px;margin-top:2px}
@@ -152,13 +158,14 @@
     <section class="hero">
       <div>
         <p class="eyebrow">Affiliate recruitment · United States</p>
-        <h1>Turn SERP visibility into <em>partner conversations.</em></h1>
-        <p class="lede">Prioritise publishers by how often they rank across the 15 target searches. Update stages and notes here—the shared board remains the source of truth.</p>
+        <h1>Affiliate outreach tracker</h1>
+        <p class="lede">SERP standing and contact details below come from the consolidated workbook. Stages and notes sync across the shared tracker.</p>
       </div>
       <div class="freshness">
         <span class="fresh-tag">Ahrefs SERPs · 23 Jul 2026</span>
         <span class="fresh-tag">94 evaluated prospects</span>
         <span class="fresh-tag">15 target keywords</span>
+        <span class="fresh-tag">19 unique emails · 26 prospects</span>
       </div>
     </section>
 
@@ -263,7 +270,7 @@
       block.innerHTML=
         '<div class="section-head"><div><div class="section-title"><h2></h2><span class="section-count">0</span></div><p class="section-copy"></p></div><span class="section-pill"></span></div>'+
         '<div class="table-wrap"><table><thead><tr>'+
-        '<th class="col-check"><span class="sr-only">Contacted</span></th><th class="col-target">Target</th><th class="col-radar">SERP signal</th><th class="col-owner">Owner / type</th><th class="col-traffic">Scale</th><th class="col-stage">Stage</th><th class="col-note">Working notes</th><th class="col-del"></th>'+
+        '<th class="col-check"><span class="sr-only">Contacted</span></th><th class="col-target">Target</th><th class="col-radar">SERP standing</th><th class="col-contact">Email / contact</th><th class="col-owner">Owner / type</th><th class="col-traffic">Scale</th><th class="col-stage">Stage</th><th class="col-note">Working notes</th><th class="col-del"></th>'+
         '</tr></thead><tbody></tbody></table></div>'+
         '<div class="section-foot"><span class="empty">No targets match these filters.</span><button class="add" type="button">+ Add target</button></div>';
       block.querySelector("h2").textContent=section.title;
@@ -291,27 +298,42 @@
       td.appendChild(link);
       var meta=document.createElement("div"); meta.className="target-meta";
       if(row.publisher_type){ var type=document.createElement("span");type.className="source-chip";type.textContent=row.publisher_type;meta.appendChild(type); }
-      if(row.contact){
-        var contact=document.createElement("a");contact.className="contact-link";contact.textContent=row.contact;
-        if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.contact)){contact.href="mailto:"+row.contact;}else if(/^https?:\/\//.test(row.contact)){contact.href=row.contact;contact.target="_blank";contact.rel="noopener";}else{contact.href=row.ranking_url||("https://"+normaliseDomain(row.name));contact.target="_blank";contact.rel="noopener";}
-        meta.appendChild(contact);
-      }
-      if(row.ranking_url){ var serp=document.createElement("a");serp.className="contact-link";serp.href=row.ranking_url;serp.target="_blank";serp.rel="noopener";serp.textContent="ranking page ↗";meta.appendChild(serp); }
       if(meta.childNodes.length) td.appendChild(meta);
       return null;
     }
+    function contactUrl(value,row){
+      if(/^https?:\/\//i.test(value))return value;
+      if(value.charAt(0)==="/")return "https://"+normaliseDomain(row.name)+value;
+      if(value.indexOf("/")>=0)return "https://"+value;
+      return "https://"+normaliseDomain(row.name);
+    }
+    function addContact(td,row){
+      if(!row.contact){var empty=document.createElement("span");empty.className="contact-empty";empty.textContent="—";td.appendChild(empty);return;}
+      var list=document.createElement("div");list.className="contact-list";
+      var emails=String(row.contact).match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[];
+      var kind=document.createElement("span");kind.className="contact-kind";kind.textContent=emails.length?"Email from workbook":"Contact route from workbook";list.appendChild(kind);
+      if(emails.length){
+        emails.forEach(function(email){var link=document.createElement("a");link.className="contact-link";link.href="mailto:"+email;link.textContent=email;list.appendChild(link);});
+      }else{
+        var route=document.createElement("a");route.className="contact-link";route.href=contactUrl(String(row.contact),row);route.target="_blank";route.rel="noopener";route.textContent=row.contact;list.appendChild(route);
+      }
+      td.appendChild(list);
+    }
     function addRadar(td,row){
       if(!row.potential){ var none=document.createElement("span");none.className="no-radar";none.textContent="CRM target";td.appendChild(none);return; }
-      var wrap=document.createElement("div");wrap.className="potential";
-      var badge=document.createElement("span");badge.className="pot-badge "+String(row.potential).toLowerCase().replace(/\s+/g,"-");badge.textContent=row.potential;wrap.appendChild(badge);
+      var wrap=document.createElement("div");wrap.className="standing";
+      var top=document.createElement("div");top.className="standing-top";
+      var badge=document.createElement("span");badge.className="pot-badge "+String(row.potential).toLowerCase().replace(/\s+/g,"-");badge.textContent=row.potential;top.appendChild(badge);
+      var count=document.createElement("span");count.className="coverage-count";count.textContent=(row.coverage||0)+"/15 keywords";top.appendChild(count);wrap.appendChild(top);
+      var facts=document.createElement("div");facts.className="standing-facts";
+      [["Best",row.best_rank?"#"+row.best_rank:"—"],["Top 10",row.top_10_keywords||0],["Listings",row.serp_listings||0]].forEach(function(item){var fact=document.createElement("span");fact.textContent=item[0]+" "+item[1];facts.appendChild(fact);});
+      wrap.appendChild(facts);
       var radar=document.createElement("div");radar.className="radar";
-      var label=document.createElement("div");label.className="radar-label";
-      var count=document.createElement("span");count.textContent=(row.coverage||0)+" / 15 SERPs";
-      var best=document.createElement("span");best.textContent=row.best_rank?"best #"+row.best_rank:"";
-      label.appendChild(count);label.appendChild(best);radar.appendChild(label);
       var bars=document.createElement("div");bars.className="radar-bars";
       for(var i=0;i<15;i++){var bar=document.createElement("i");if(i<(row.coverage||0))bar.className=(row.potential==="Very High"?"hot":"on");bars.appendChild(bar);}
-      radar.appendChild(bars);wrap.appendChild(radar);td.appendChild(wrap);
+      radar.appendChild(bars);wrap.appendChild(radar);
+      if(row.ranking_url){var ranking=document.createElement("a");ranking.className="ranking-link";ranking.href=row.ranking_url;ranking.target="_blank";ranking.rel="noopener";ranking.textContent="Best-ranking page ↗";wrap.appendChild(ranking);}
+      td.appendChild(wrap);
     }
     function buildRow(row){
       var tr=document.createElement("tr"); tr.dataset.id=row.id;
@@ -320,6 +342,7 @@
       var check=document.createElement("input");check.className="check";check.type="checkbox";check.setAttribute("aria-label","Reached out to "+(row.name||"target"));checkTd.appendChild(check);tr.appendChild(checkTd);
       var targetTd=textCell("col-target","");var nameInput=addTargetContent(targetTd,row,custom);tr.appendChild(targetTd);
       var radarTd=textCell("col-radar","");addRadar(radarTd,row);tr.appendChild(radarTd);
+      var contactTd=textCell("col-contact","");addContact(contactTd,row);tr.appendChild(contactTd);
       var ownerTd=textCell("col-owner","");
       var ownerInput=null;
       if(custom){ownerInput=document.createElement("input");ownerInput.className="edit sub";ownerInput.value=row.owner||"";ownerInput.placeholder="Owner / publisher type";ownerTd.appendChild(ownerInput);}
